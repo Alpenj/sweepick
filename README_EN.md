@@ -8,11 +8,11 @@ This repository has the arm software, simulation data, ACT training and evaluati
 
 ## Simulation task completion
 
-| All evaluated positions | Test positions held out from training |
+| Held-out test positions | All evaluated positions (including training positions) |
 |---|---|
-| **92.3%** (143 positions, including training positions) | **87.1%** (31 positions) |
+| **27 of 31 completed (87.1%)** | **132 of 143 completed (92.3%)** |
 
-The model succeeded in 132 of 143 runs overall and in 27 of 31 runs at Test positions held out from training. During training, we tried the epoch 30 model at one validation position. We then froze that model and ran it once at each of 80 grid points (8 × 10) and 63 cell centers (7 × 9). The robot also completed the task at 17 of 21 Train positions that had no demonstrations.
+During training, we tried the epoch 30 model at one validation position. We then froze that model and ran it once at each of 80 grid points (8 × 10) and 63 cell centers (7 × 9). The robot also completed the task at 17 of 21 Train positions that had no demonstrations.
 
 A run counted as complete when the robot lifted the object at least 30 mm, reached the stow pose and held the raised object in contact for two simulation seconds. We varied object color, background and tabletop textures, and lighting. Object size (40 mm), yaw, physics and camera calibration stayed fixed. [Evaluation details (Korean)](docs/CUSTOM_ACT_V1_KO.md) · [Position-by-position results](docs/evidence/custom_act_v1_20261027_positions.csv) · [Evaluation summary](docs/evidence/custom_act_v1_20261027_summary.json)
 
@@ -26,13 +26,13 @@ A run counted as complete when the robot lifted the object at least 30 mm, reach
 
 | Area | Result |
 |---|---|
-| Full run on hardware | On November 1, 2026, the robot reached point A, picked up an object using the dual-arm ACT policy, carried it to point B, and placed it. It then returned to HOME and released torque. That was the first time it completed the full run without human intervention. |
-| Hardware grasping by object | During the final presentation, grasp success was 70–80% (three objects, 10 trials per object). Within the workspace, the robot picked up a 3 cm cube in 7/10 trials, a tissue in 8/10 and a round rubber piece in 7/10, all without object-specific fine-tuning. |
+| Hardware demonstration | The robot reached point A, picked up an object using the dual-arm ACT policy, carried it to point B, and placed it. It then returned to HOME and released torque. That was the first time it completed the full run without human intervention. |
+| Separate hardware grasp trials | Within the workspace, the robot succeeded in 7 of 10 attempts for the 3 cm cube, 8 of 10 for the tissue, and 7 of 10 for the rubber disc, all without object-specific fine-tuning. |
 | Training data | SIM Expert generated 113 successful trajectories. We created five appearances per trajectory for 565 views. We used 59 trajectories for training, 29 for validation and 25 for test, keeping all appearance variants of each trajectory together. |
 | Grasp checks and recovery on hardware | I switched the grasp check from the camera to the gripper servo load. It read 23–26 ticks with an object and 6–8 ticks with an empty gripper. When the grasp was empty, the arms retracted automatically before the robot re-approached and restarted ACT. |
 | ROS 2 handoff | `/task/ack`, `/task/command` (10 cm or 30° per command), `/sweepick/ready`, a 2 Hz heartbeat, and a base lock while the arms worked. |
 
-At the end of the project, we still had to connect cleaning, docking and charging on hardware and measure the success rate across repeated runs with the same setup. [Hardware integration record (Korean)](docs/PROJECT_DETAIL_KO.md)
+Connecting cleaning, docking and charging on hardware remained follow-up work. [Hardware integration record (Korean)](docs/PROJECT_DETAIL_KO.md)
 
 ## What I worked on
 
