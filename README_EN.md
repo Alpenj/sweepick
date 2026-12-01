@@ -6,7 +6,7 @@ We built SWEEPICK to pick up small objects from the floor before cleaning. Our f
 
 This repository has the arm software, simulation data, ACT training and evaluation, and notes on hardware integration and the ROS 2 handoff. The base's Visual SLAM, Nav2 and docking code are in a [teammate's repository](https://github.com/shouttt1320/Dapier_project_visaul_slam).
 
-## Simulation grasp evaluation
+## Simulation task completion
 
 | All evaluated positions | Test positions held out from training |
 |---|---|
